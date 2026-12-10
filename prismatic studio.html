@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrismaticStudios.md | Producție Video, Foto & Tehnică Evenimente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron (pentru stilul futurist din logo) și Inter (pentru lizibilitate) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        prismatic: {
+                            black: '#0B0B0D',
+                            dark: '#141418',
+                            card: '#1C1C22',
+                            red: '#EF4444',
+                            crimson: '#DC2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0B0D;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        /* Efect subtil de prismă geometrică pe fundal */
+        .prism-bg {
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(239, 68, 68, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(220, 38, 38, 0.08) 0%, transparent 40%);
+        }
+        .prism-border {
+            position: relative;
+        }
+        .prism-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #EF4444, transparent);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EF4444;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-500 selection:text-white">
+
+    <!-- ================= HEADER / NAVIGATIE ================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0B0D]/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo PrismaticStudios.md -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative flex items-center">
+                        <img src="logo.png" alt="PrismaticStudios.md Logo" class="h-12 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('prismatic-svg-logo').style.display='flex';">
+                        
+                        <!-- Fallback SVG fidel inspirat exact din logo-ul tau cu prisma rosie si font futurist -->
+                        <div id="prismatic-svg-logo" style="display: none;" class="items-center gap-3">
+                            <svg class="w-12 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Triunghi exterior rosu -->
+                                <polygon points="10,90 75,10 112,68" stroke="#EF4444" stroke-width="2" fill="#141418"/>
+                                <!-- Linii curbe interioare ale prismei -->
+                                <path d="M10 90 Q 45 65 93 39" stroke="#EF4444" stroke-width="1.5" fill="none"/>
+                                <path d="M75 10 Q 32 55 93 39" stroke="#EF4444" stroke-width="1.5" fill="none"/>
+                                <path d="M112 68 Q 35 62 93 39" stroke="#EF4444" stroke-width="1.5" fill="none"/>
+                                <path d="M10 90 Q 35 72 52 80" stroke="#EF4444" stroke-width="1.2" fill="none"/>
+                                <path d="M10 90 Q 42 62 35 45" stroke="#EF4444" stroke-width="1.2" fill="none"/>
+                            </svg>
+                            <div class="flex flex-col">
+                                <span class="font-display font-bold text-base sm:text-lg tracking-wider text-white leading-none">
+                                    PRISMATIC<span class="text-red-500">STUDIOS</span>
+                                </span>
+                                <span class="font-display text-[11px] tracking-[0.25em] text-zinc-400 font-semibold mt-1">
+                                    .MD OFFICIAL
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Meniu Desktop -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-zinc-300">
+                    <a href="#despre" class="hover:text-red-500 transition-colors">Despre Noi</a>
+                    <a href="#echipa" class="hover:text-red-500 transition-colors">Echipă & Tarife</a>
+                    <a href="#pachete" class="hover:text-red-500 transition-colors">Pachete</a>
+                    <a href="#galerie" class="hover:text-red-500 transition-colors">Galerie & Merch</a>
+                    <a href="#recenzii" class="hover:text-red-500 transition-colors">Recenzii</a>
+                </nav>
+
+                <!-- Buton CTA Header -->
+                <div class="hidden md:flex items-center">
+                    <a href="#rezervare" class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/20">
+                        Rezervă Eveniment
+                    </a>
+                </div>
+
+                <!-- Buton Meniu Mobil -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Meniu Mobil Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#141418] border-b border-zinc-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#despre" class="block py-2 text-zinc-300 hover:text-red-500 font-medium">Despre Noi</a>
+            <a href="#echipa" class="block py-2 text-zinc-300 hover:text-red-500 font-medium">Echipă & Tarife</a>
+            <a href="#pachete" class="block py-2 text-zinc-300 hover:text-red-500 font-medium">Pachete</a>
+            <a href="#galerie" class="block py-2 text-zinc-300 hover:text-red-500 font-medium">Galerie & Merch</a>
+            <a href="#recenzii" class="block py-2 text-zinc-300 hover:text-red-500 font-medium">Recenzii</a>
+            <a href="#rezervare" class="block w-full text-center py-3 mt-2 rounded-lg bg-red-600 text-white font-semibold">Rezervă Acum</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO & DESPRE NOI ================= -->
+    <section id="despre" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 prism-bg prism-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Coloana Text -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        PrismaticStudios.md • Producție Video & Tehnică
+                    </div>
+                    
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.15]">
+                        PRISMATIC<span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">STUDIOS.MD</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-zinc-300 leading-relaxed max-w-2xl">
+                        <strong>PrismaticStudios.md</strong> este o companie specializată care oferă <strong>videografi profesioniști, editori creativi și producție tehnică completă</strong> pentru absolut orice tip de eveniment.
+                    </p>
+
+                    <p class="text-zinc-400 leading-relaxed max-w-2xl">
+                        Fie că organizezi o nuntă elegantă, un eveniment corporate, un concert live sau o competiție extremă de rally în mijlocul noroiului, echipa noastră transformă fiecare secundă într-o poveste vizuală impecabilă. Punem la dispoziție atât specialiști dedicați (videografi, fotografi, moderatori, organizatori), cât și infrastructură tehnică proprie (sonorizare, lumini și ecrane LED).
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#pachete" class="px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition-all shadow-lg shadow-red-600/25 flex items-center gap-2">
+                            Vezi Pachetele & Prețurile
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#echipa" class="px-7 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold transition-all flex items-center gap-2">
+                            Descoperă Echipa
+                        </a>
+                    </div>
+
+                    <!-- Statistici Rapide -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-zinc-800/80 max-w-lg">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">250+</div>
+                            <div class="text-xs sm:text-sm text-zinc-400 mt-1">Evenimente Filmate</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-red-500">4K / 60fps</div>
+                            <div class="text-xs sm:text-sm text-zinc-400 mt-1">Calitate Cinema & FPV</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">100%</div>
+                            <div class="text-xs sm:text-sm text-zinc-400 mt-1">Echipament Propriu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coloana Vizuala cu Prisma -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-red-500/30 bg-[#141418] p-2 shadow-2xl shadow-red-900/20">
+                        <img src="https://images.unsplash.com/photo-1579632652768-6cb9dcf85912?auto=format&fit=crop&w=900&q=80" 
+                             alt="Echipament Cinema PrismaticStudios.md" 
+                             class="w-full h-[380px] sm:h-[440px] object-cover rounded-xl"
+                             onerror="this.src='https://placehold.co/800x600/141418/EF4444?text=PrismaticStudios.md'">
+                        
+                        <!-- Card plutitor -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-[#0B0B0D]/90 backdrop-blur-md border border-zinc-800 p-4 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-500">
+                                    <i data-lucide="video" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold text-white">Montaj & Color Grading</div>
+                                    <div class="text-xs text-zinc-400">Livrare rapidă & stil cinematic</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-red-500/20 text-red-400 text-xs font-bold">PRO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ECHIPA, SERVICII TEHNICE & TARIFE ================= -->
+    <section id="echipa" class="py-20 bg-[#0E0E12] prism-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-red-500 font-display text-xs font-bold tracking-widest uppercase">Resurse Umane & Tehnice</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Echipa Noastră & Servicii Oferite</h2>
+                <p class="text-zinc-400 mt-3">
+                    Alege specialiștii noștri dedicați (cu tarife transparente pe oră sau eveniment) sau optează pentru infrastructura tehnică asigurată direct de compania <strong>PrismaticStudios.md</strong>.
+                </p>
+            </div>
+
+            <!-- Filtre Categorii -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="team-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-red-600 text-white transition-all">
+                    Toate Serviciile
+                </button>
+                <button data-filter="video-foto" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1C1C22] text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Videografi & Fotografi
+                </button>
+                <button data-filter="org-mod" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1C1C22] text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Organizatori & Moderatori
+                </button>
+                <button data-filter="tehnic" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1C1C22] text-zinc-300 hover:text-white border border-zinc-800 transition-all">
+                    Tehnic (Sonorizare, Lumini, Ecrane)
+                </button>
+            </div>
+
+            <!-- Grid Carduri Echipa + Echipamente Companie -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="team-grid">
+                
+                <!-- 1. VIDEOGRAF 1 (Cu nume/prenume) -->
+                <div class="team-card bg-[#16161B] border border-zinc-800/90 hover:border-red-500/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="video-foto">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Videograf" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/FFFFFF?text=Videograf'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold tracking-wider uppercase shadow">
+                            VIDEOGRAF
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Alexandru Rusu</h3>
+                            <p class="text-xs text-red-400 font-medium mt-0.5">Senior Videograf & Editor Cinema</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Specializat în filmări 4K cu stabilizare gimbal, montaj dinamic și colorizare profesională pentru nunți, reclame și evenimente.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Tarif lucru</span>
+                                <span class="font-display font-bold text-white text-base">45€ <span class="text-xs font-sans font-normal text-zinc-400">/ oră</span></span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-medium">350€ / zi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. VIDEOGRAF 2 / DRONA (Cu nume/prenume) -->
+                <div class="team-card bg-[#16161B] border border-zinc-800/90 hover:border-red-500/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="video-foto">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Videograf FPV" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/FFFFFF?text=Videograf+FPV'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold tracking-wider uppercase shadow">
+                            VIDEOGRAF & FPV
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Cristian Moraru</h3>
+                            <p class="text-xs text-red-400 font-medium mt-0.5">Operator Cameră Acțiune & Dronă</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Expert în cadre de acțiune, motorsport, rally și filmări aeriene spectaculoase cu drone DJI & FPV de mare viteză.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Tarif lucru</span>
+                                <span class="font-display font-bold text-white text-base">40€ <span class="text-xs font-sans font-normal text-zinc-400">/ oră</span></span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-medium">320€ / zi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. FOTOGRAF (Cu nume/prenume) -->
+                <div class="team-card bg-[#16161B] border border-zinc-800/90 hover:border-red-500/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="video-foto">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Fotograf" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/FFFFFF?text=Fotograf'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold tracking-wider uppercase shadow">
+                            FOTOGRAF
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Elena Cebotari</h3>
+                            <p class="text-xs text-red-400 font-medium mt-0.5">Fotograf Principal & Retușare</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Captează emoțiile autentice, portretele artistice și momentele cheie, oferind galerie foto editată impecabil.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Tarif lucru</span>
+                                <span class="font-display font-bold text-white text-base">35€ <span class="text-xs font-sans font-normal text-zinc-400">/ oră</span></span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-medium">280€ / zi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ORGANIZATOR (Cu nume/prenume) -->
+                <div class="team-card bg-[#16161B] border border-zinc-800/90 hover:border-red-500/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="org-mod">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Organizator" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/FFFFFF?text=Organizator'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold tracking-wider uppercase shadow">
+                            ORGANIZATOR
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Dumitru Lungu</h3>
+                            <p class="text-xs text-amber-400 font-medium mt-0.5">Event Manager & Coordonator</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Gestionează desfășurătorul evenimentului, logistica furnizorilor și timing-ul perfect, astfel încât tu să te bucuri fără griji.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Tarif lucru</span>
+                                <span class="font-display font-bold text-white text-base">30€ <span class="text-xs font-sans font-normal text-zinc-400">/ oră</span></span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-medium">250€ / zi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. MODERATOR (Cu nume/prenume) -->
+                <div class="team-card bg-[#16161B] border border-zinc-800/90 hover:border-red-500/50 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="org-mod">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Moderator" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/FFFFFF?text=Moderator'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold tracking-wider uppercase shadow">
+                            MODERATOR
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Valeria Cojocaru</h3>
+                            <p class="text-xs text-purple-400 font-medium mt-0.5">Prezentator & MC Evenimente</p>
+                            <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                                Carismă, dicție impecabilă și energie pozitivă pentru nunți, gale corporate, lansări de produs sau festivaluri.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Tarif lucru</span>
+                                <span class="font-display font-bold text-white text-base">50€ <span class="text-xs font-sans font-normal text-zinc-400">/ oră</span></span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 font-medium">350€ / zi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. SONORIZARE (Oferit direct de compania PrismaticStudios.md - FARA nume de persoana) -->
+                <div class="team-card bg-[#16161B] border border-red-500/30 hover:border-red-500 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="tehnic">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=600&q=80" alt="Sonorizare PrismaticStudios.md" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/EF4444?text=Sonorizare+Pro'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-zinc-900/90 border border-red-500 text-red-400 text-xs font-bold tracking-wider uppercase shadow">
+                            SONORIZARE
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-red-400 mb-1">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5"></i> Oferit de PrismaticStudios.md
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Sisteme Audio & Line-Array</h3>
+                            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+                                Echipamente audio de înaltă fidelitate, subwoofere, microfoane wireless și mixer digital asigurate complet de compania noastră.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Pachet echipament</span>
+                                <span class="font-display font-bold text-white text-base">de la 200€</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/30 font-medium">Include montaj</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. LUMINI (Oferit direct de compania PrismaticStudios.md - FARA nume de persoana) -->
+                <div class="team-card bg-[#16161B] border border-red-500/30 hover:border-red-500 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="tehnic">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80" alt="Lumini Scena PrismaticStudios.md" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/EF4444?text=Lumini+Scena'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-zinc-900/90 border border-red-500 text-red-400 text-xs font-bold tracking-wider uppercase shadow">
+                            LUMINI
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-red-400 mb-1">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5"></i> Oferit de PrismaticStudios.md
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Regie Lumini & Moving Heads</h3>
+                            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+                                Lumini arhitecturale, beam-uri inteligente, lasere, mașini de fum greu și control DMX sincronizat cu muzica evenimentului.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Pachet echipament</span>
+                                <span class="font-display font-bold text-white text-base">de la 180€</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/30 font-medium">Include operator</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. ECRANE (Oferit direct de compania PrismaticStudios.md - FARA nume de persoana) -->
+                <div class="team-card bg-[#16161B] border border-red-500/30 hover:border-red-500 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col" data-category="tehnic">
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Ecrane LED PrismaticStudios.md" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/500x500/1C1C22/EF4444?text=Ecrane+LED'">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-zinc-900/90 border border-red-500 text-red-400 text-xs font-bold tracking-wider uppercase shadow">
+                            ECRANE LED
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-red-400 mb-1">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5"></i> Oferit de PrismaticStudios.md
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Ecrane LED & Proiecție Live</h3>
+                            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+                                Panouri LED modulare indoor/outdoor de înaltă rezoluție pentru transmisiuni live din camere, grafică și prezentări.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-zinc-500 block">Pachet echipament</span>
+                                <span class="font-display font-bold text-white text-base">de la 250€</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/30 font-medium">Indoor / Outdoor</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PACHETE DE LUCRU & CALCULATOR COST ================= -->
+    <section id="pachete" class="py-20 bg-[#0B0B0D] prism-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-red-500 font-display text-xs font-bold tracking-widest uppercase">Oferte Transparente</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Pachete de Lucru</h2>
+                <p class="text-zinc-400 mt-3">
+                    Alege unul dintre pachetele noastre optimizate sau folosește calculatorul de mai jos pentru a-ți construi propriul pachet personalizat.
+                </p>
+            </div>
+
+            <!-- 3 Pachete Principale -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-20">
+                <!-- Pachet Essential -->
+                <div class="bg-[#141418] border border-zinc-800 rounded-2xl p-8 flex flex-col justify-between hover:border-zinc-700 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display text-xl font-bold text-white">ESSENTIAL</h3>
+                            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium">Evenimente Mici</span>
+                        </div>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-extrabold text-white">450€</span>
+                            <span class="text-sm text-zinc-400">/ eveniment (până la 6 ore)</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 mt-3">Ideal pentru cununii, zile de naștere, botezuri sau evenimente restrânse.</p>
+                        
+                        <ul class="mt-6 space-y-3.5 text-sm text-zinc-300">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> 1 Videograf profesionist (4K)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> 1 Fotograf eveniment</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Clip Highlight cinematic (3-5 min)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Minim 300 fotografii editate</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Livrare digitală rapidă</li>
+                        </ul>
+                    </div>
+                    <a href="#rezervare" onclick="selectPackage('Pachet Essential (450€)')" class="mt-8 block w-full py-3.5 text-center rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold transition-all">
+                        Alege Essential
+                    </a>
+                </div>
+
+                <!-- Pachet Pro Event (Recomandat) -->
+                <div class="bg-[#18181F] border-2 border-red-600 rounded-2xl p-8 flex flex-col justify-between relative shadow-2xl shadow-red-600/15 transform lg:-translate-y-2">
+                    <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-red-600 text-white text-xs font-bold tracking-wider uppercase">
+                        Cel Mai Popular
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display text-xl font-bold text-white">PRO EVENT</h3>
+                            <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-medium">Nunți & Rally</span>
+                        </div>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-extrabold text-white">950€</span>
+                            <span class="text-sm text-zinc-400">/ eveniment complet</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 mt-3">Acoperire multi-cam și din aer pentru evenimente dinamice și memorabile.</p>
+                        
+                        <ul class="mt-6 space-y-3.5 text-sm text-zinc-200">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> 2 Videografi + Filmare Dronă 4K</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> 1 Fotograf principal</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> 1 Moderator eveniment inclus</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Film complet + 5 Reels Social Media</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Toate fotografiile editate + Stick personalizat</li>
+                        </ul>
+                    </div>
+                    <a href="#rezervare" onclick="selectPackage('Pachet Pro Event (950€)')" class="mt-8 block w-full py-3.5 text-center rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold transition-all shadow-lg shadow-red-600/25">
+                        Alege Pro Event
+                    </a>
+                </div>
+
+                <!-- Pachet Full Production -->
+                <div class="bg-[#141418] border border-zinc-800 rounded-2xl p-8 flex flex-col justify-between hover:border-zinc-700 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display text-xl font-bold text-white">FULL PRODUCTION</h3>
+                            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium">All-Inclusive</span>
+                        </div>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-extrabold text-white">1650€</span>
+                            <span class="text-sm text-zinc-400">/ producție completă</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 mt-3">Soluția la cheie: echipă completă de oameni + toată tehnica Prismatic Studios.</p>
+                        
+                        <ul class="mt-6 space-y-3.5 text-sm text-zinc-300">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> 2 Videografi + 2 Fotografi + Dronă FPV</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Organizator + Moderator dedicați</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Sonorizare Line-Array (PrismaticStudios.md)</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Lumini inteligente & Ecrane LED Live</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-red-500 shrink-0"></i> Editare prioritară în 7 zile</li>
+                        </ul>
+                    </div>
+                    <a href="#rezervare" onclick="selectPackage('Pachet Full Production (1650€)')" class="mt-8 block w-full py-3.5 text-center rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold transition-all">
+                        Alege Full Production
+                    </a>
+                </div>
+            </div>
+
+            <!-- CALCULATOR INTERACTIV DE PACHET PERSONALIZAT -->
+            <div class="bg-[#141418] border border-red-500/30 rounded-2xl p-6 sm:p-10 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-500">Estimator Instant</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-1">Configurează-ți Propriul Pachet</h3>
+                        <p class="text-sm text-zinc-400 mt-1">Selectează serviciile dorite și durata evenimentului pentru a vedea costul estimativ.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-[#0B0B0D] px-4 py-3 rounded-xl border border-zinc-800">
+                        <label for="calc-hours" class="text-sm text-zinc-300 font-medium">Durată eveniment:</label>
+                        <select id="calc-hours" class="bg-zinc-900 text-white font-bold text-sm px-3 py-1.5 rounded-lg border border-zinc-700 focus:outline-none focus:border-red-500">
+                            <option value="4">4 ore</option>
+                            <option value="6" selected>6 ore</option>
+                            <option value="8">8 ore</option>
+                            <option value="10">10 ore (Toată ziua)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6" id="calculator-options">
+                    <!-- Optiuni calculate dinamic -->
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="hourly" data-price="45" data-name="Videograf 4K" checked>
+                        <div>
+                            <div class="font-semibold text-white text-sm">Videograf + Editare</div>
+                            <div class="text-xs text-zinc-400">45€ / oră</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="hourly" data-price="35" data-name="Fotograf" checked>
+                        <div>
+                            <div class="font-semibold text-white text-sm">Fotograf Eveniment</div>
+                            <div class="text-xs text-zinc-400">35€ / oră</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="hourly" data-price="40" data-name="Videograf Dronă FPV">
+                        <div>
+                            <div class="font-semibold text-white text-sm">Dronă & Cameră FPV</div>
+                            <div class="text-xs text-zinc-400">40€ / oră</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="hourly" data-price="30" data-name="Organizator">
+                        <div>
+                            <div class="font-semibold text-white text-sm">Organizator Eveniment</div>
+                            <div class="text-xs text-zinc-400">30€ / oră</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="hourly" data-price="50" data-name="Moderator">
+                        <div>
+                            <div class="font-semibold text-white text-sm">Moderator / Prezentator</div>
+                            <div class="text-xs text-zinc-400">50€ / oră</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="flat" data-price="200" data-name="Sonorizare (Prismatic)">
+                        <div>
+                            <div class="font-semibold text-white text-sm">Sonorizare (Companie)</div>
+                            <div class="text-xs text-red-400">200€ fix / eveniment</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="flat" data-price="180" data-name="Lumini (Prismatic)">
+                        <div>
+                            <div class="font-semibold text-white text-sm">Lumini Scenă (Companie)</div>
+                            <div class="text-xs text-red-400">180€ fix / eveniment</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer bg-[#1C1C22] border border-zinc-800 hover:border-red-500/50 p-4 rounded-xl flex items-start gap-3 transition-all">
+                        <input type="checkbox" class="calc-item mt-1 accent-red-600 w-4 h-4" data-type="flat" data-price="250" data-name="Ecrane LED (Prismatic)">
+                        <div>
+                            <div class="font-semibold text-white text-sm">Ecrane LED (Companie)</div>
+                            <div class="text-xs text-red-400">250€ fix / eveniment</div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="bg-[#0B0B0D] rounded-xl p-5 border border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-zinc-400 uppercase tracking-wider">Total Estimativ Configurat:</span>
+                        <div class="flex items-baseline gap-3 mt-1">
+                            <span id="calc-total-eur" class="font-display text-3xl sm:text-4xl font-extrabold text-red-500">480€</span>
+                            <span id="calc-summary" class="text-xs text-zinc-400">Videograf 4K, Fotograf (6 ore)</span>
+                        </div>
+                    </div>
+                    <a href="#rezervare" id="apply-custom-pkg" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm text-center transition-all">
+                        Trimite Configurația la Rezervare
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALERIE EVENIMENTE & MERCH ECHIPA ================= -->
+    <section id="galerie" class="py-20 bg-[#0E0E12] prism-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-red-500 font-display text-xs font-bold tracking-widest uppercase">În Acțiune pe Teren</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Echipa în Merch Oficial la Evenimente</h2>
+                    <p class="text-zinc-400 mt-2 max-w-2xl">
+                        Fie că suntem la o gală de seară sau în mijlocul traseului plin de noroi la un rally auto, membrii echipei noastre poartă echipamentul oficial <strong>PrismaticStudios.md Crew</strong>, gata de orice provocare.
+                    </p>
+                </div>
+
+                <!-- Filtre Galerie -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button data-gfilter="all" class="gfilter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-red-600 text-white">Toate</button>
+                    <button data-gfilter="rally" class="gfilter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-[#1C1C22] text-zinc-300 border border-zinc-800 hover:text-white">Rally & Acțiune</button>
+                    <button data-gfilter="nunta" class="gfilter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-[#1C1C22] text-zinc-300 border border-zinc-800 hover:text-white">Nunți & Gale</button>
+                    <button data-gfilter="scena" class="gfilter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-[#1C1C22] text-zinc-300 border border-zinc-800 hover:text-white">Scenă & Tehnic</button>
+                </div>
+            </div>
+
+            <!-- Grid Galerie Foto -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                
+                <!-- Card 1: Rally & Glod -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="rally" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=800&q=80" alt="Filmare Rally Event PrismaticStudios.md" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Rally+Event+Crew'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <!-- Eticheta Merch -->
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> PRISMATICSTUDIOS.MD CREW
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Motorsport & Rally</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Filmare în condiții extreme de noroi</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Operatorii noștri echipați în hanoracele negre PrismaticStudios.md surprind fiecare derapaj.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Cameraman cu rig la eveniment -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="scena" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?auto=format&fit=crop&w=800&q=80" alt="Videograf in merch negru la filmare" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Videograf+In+Actiune'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> PRISMATICSTUDIOS.MD CREW
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Producție Live</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Echipa video în timpul filmărilor de concert</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Uniforme negre cu sigla PrismaticStudios.md pentru identificare rapidă în culise și pe scenă.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Nunta & Gala -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="nunta" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Filmare Nunta PrismaticStudios.md" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Nunta+Cinematic'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> PRISMATICSTUDIOS.MD CREW
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Motorsport & Rally</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Filmare în condiții extreme de noroi</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Operatorii noștri echipați în hanoracele negre Prismatic Crew surprind fiecare derapaj.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Cameraman cu rig la eveniment -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="scena" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1585670149967-b4f4da88cc9f?auto=format&fit=crop&w=800&q=80" alt="Videograf in merch negru la filmare" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Videograf+In+Actiune'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> PRISMATIC CREW MERCH
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Producție Live</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Echipa video în timpul filmărilor de concert</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Uniforme negre cu sigla Prismatic Studios pentru identificare rapidă în culise și pe scenă.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Nunta & Gala -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="nunta" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Filmare Nunta Prismatic Studios" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Nunta+Cinematic'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> PRISMATIC CREW MERCH
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Nunți & Evenimente Private</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Cadre cinematice la dansul mirilor</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Discreție maximă, echipament silențios și sincronizare cu luminile ambientale.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Off-road / Rally Actiune 2 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="rally" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" alt="Off-Road si Rally" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Offroad+Coverage'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> PRISMATICSTUDIOS.MD CREW
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Competiții Off-Road</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Urmărire dinamică cu dronă FPV și camere la sol</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Nu ne speriem de praf sau glod — livrăm aftermovie-uri pline de adrenalină.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Scena, Ecrane LED & Lumini -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="scena" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80" alt="Scena Lumini si Sunet" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Scena+Si+Lumini'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> TEHNICĂ PRISMATICSTUDIOS.MD
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Sonorizare, Lumini & Ecrane</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Setup complet de scenă și regie tehnică</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Ecrane LED, lumini inteligente și sunet cristalin montate de echipa PrismaticStudios.md.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6: Editare & Post-productie -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden bg-[#16161B] border border-zinc-800 cursor-pointer" data-gcat="nunta" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="Studio Editare Prismatic" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x600/16161B/EF4444?text=Studio+Editare'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded bg-black/80 border border-red-500/60 text-white text-[10px] font-display tracking-wider flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> POST-PRODUCȚIE
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="text-xs text-red-400 font-semibold uppercase">Studio Editare</span>
+                        <h3 class="text-base font-bold text-white mt-0.5">Montaj video & sound design în studio</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Fiecare cadru trece prin mâinile editorilor noștri pentru un rezultat de cinema.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RECENZII CLIENTI ================= -->
+    <section id="recenzii" class="py-20 bg-[#0B0B0D] prism-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-red-500 font-display text-xs font-bold tracking-widest uppercase">Feedback Real</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Ce Spun Clienții Noștri</h2>
+                <p class="text-zinc-400 mt-3">
+                    De la nunți emoționante până la etape dificile de rally, satisfacția clienților este cartea noastră de vizită.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Recenzie 1: Nunta -->
+                <div class="bg-[#141418] border border-zinc-800 p-7 rounded-2xl flex flex-col justify-between hover:border-red-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-zinc-200 text-sm sm:text-base leading-relaxed italic">
+                            „Am optat pentru pachetul complet cu moderator, sonorizare, lumini și ecrane LED oferite direct de PrismaticStudios.md. Totul a fost montat la timp, sunetul a fost impecabil și nu a trebuit să alergăm după 5 firme diferite.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center font-bold text-red-400 text-sm">
+                            AM
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Andrei & Marina M.</div>
+                            <div class="text-xs text-zinc-400">Nuntă • Chișinău</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recenzie 2: Rally Event & Glod -->
+                <div class="bg-[#141418] border border-red-500/30 p-7 rounded-2xl flex flex-col justify-between hover:border-red-500 transition-all">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-zinc-200 text-sm sm:text-base leading-relaxed italic">
+                            „Băieții au lucrat excelent la rally event și nu s-au speriat de glod, praf sau vreme rea! Au stat în cele mai bune puncte de pe traseu în echipamentul lor Prismatic și au prins niște cadre incredibile din mijlocul acțiunii.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center font-bold text-red-400 text-sm">
+                            SV
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Sergiu Vîrlan</div>
+                            <div class="text-xs text-zinc-400">Organizator Rally & Off-Road Event</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recenzie 3: Full Production (Sonorizare, Lumini, Ecrane) -->
+                <div class="bg-[#141418] border border-zinc-800 p-7 rounded-2xl flex flex-col justify-between hover:border-red-500/40 transition-all">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-zinc-200 text-sm sm:text-base leading-relaxed italic">
+                            „Am optat pentru pachetul complet cu moderator, sonorizare, lumini și ecrane LED oferite direct de Prismatic Studios. Totul a fost montat la timp, sunetul a fost impecabil și nu a trebuit să alergăm după 5 firme diferite.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center font-bold text-red-400 text-sm">
+                            CT
+                        </div>
+                        <div>
+                            <div class="font-bold text-white text-sm">Cristina Toma</div>
+                            <div class="text-xs text-zinc-400">Eveniment Corporate & Gală</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FORMULAR REZERVARE & CONTACT ================= -->
+    <section id="rezervare" class="py-20 bg-[#0E0E12]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#141418] border border-zinc-800 rounded-3xl p-6 sm:p-12 shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-10">
+                    <!-- Info Contact -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-red-500 font-display text-xs font-bold tracking-widest uppercase">Contactează-ne</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Rezervă Echipa PrismaticStudios.md</h2>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Spune-ne ce eveniment pregătești, iar noi revenim în cel mai scurt timp cu confirmarea disponibilității și oferta finală.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center gap-3.5 text-sm text-zinc-300">
+                                <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-zinc-500">Telefon / WhatsApp / Telegram</div>
+                                    <div class="font-semibold text-white">+373 60 123 456</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 text-sm text-zinc-300">
+                                <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-zinc-500">Email Oficial</div>
+                                    <div class="font-semibold text-white">contact@prismaticstudios.md</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 text-sm text-zinc-300">
+                                <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-zinc-500">Sediu & Deplasări</div>
+                                    <div class="font-semibold text-white">Chișinău & Toată Țara</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formular -->
+                    <div class="lg:col-span-7">
+                        <form id="booking-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Numele Tău *</label>
+                                    <input type="text" required placeholder="Ex: Ion Popescu" class="w-full px-4 py-3 rounded-xl bg-[#0B0B0D] border border-zinc-800 text-white text-sm focus:outline-none focus:border-red-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Număr de Telefon *</label>
+                                    <input type="tel" required placeholder="Ex: 069 000 000" class="w-full px-4 py-3 rounded-xl bg-[#0B0B0D] border border-zinc-800 text-white text-sm focus:outline-none focus:border-red-500">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Tip Eveniment</label>
+                                    <select class="w-full px-4 py-3 rounded-xl bg-[#0B0B0D] border border-zinc-800 text-white text-sm focus:outline-none focus:border-red-500">
+                                        <option>Nuntă / Cununie</option>
+                                        <option>Rally / Competiție Auto</option>
+                                        <option>Eveniment Corporate / Conferință</option>
+                                        <option>Concert / Festival</option>
+                                        <option>Cumătrie / Petrecere Privată</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Data Evenimentului</label>
+                                    <input type="date" class="w-full px-4 py-3 rounded-xl bg-[#0B0B0D] border border-zinc-800 text-white text-sm focus:outline-none focus:border-red-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Pachet sau Servicii Dorite</label>
+                                <input type="text" id="selected-package-input" placeholder="Ex: Pachet Pro Event sau Videograf + Sonorizare" class="w-full px-4 py-3 rounded-xl bg-[#0B0B0D] border border-zinc-800 text-white text-sm focus:outline-none focus:border-red-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Detalii Suplimentare</label>
+                                <textarea rows="3" placeholder="Locația, numărul aproximativ de invitați sau cerințe speciale..." class="w-full px-4 py-3 rounded-xl bg-[#0B0B0D] border border-zinc-800 text-white text-sm focus:outline-none focus:border-red-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm tracking-wide transition-all shadow-lg shadow-red-600/25">
+                                Trimite Cererea de Rezervare
+                            </button>
+
+                            <!-- Mesaj Confirmare (Fara alert()) -->
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 text-sm text-center font-medium">
+                                Mulțumim! Cererea ta a fost înregistrată pe PrismaticStudios.md. Un coordonator te va contacta în curând.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-[#08080A] border-t border-zinc-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-red-600 rotate-45 inline-block"></span>
+                <span class="font-display font-bold text-white tracking-wider">PRISMATICSTUDIOS<span class="text-red-500">.MD</span></span>
+            </div>
+            <p class="text-xs text-zinc-500 text-center">
+                &copy; 2026 PrismaticStudios.md. Toate drepturile rezervate. Videografie, Fotografie & Tehnică Evenimente.
+            </p>
+            <div class="flex items-center gap-4 text-zinc-400">
+                <a href="#" class="hover:text-red-500 transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-red-500 transition-colors" aria-label="Youtube"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-red-500 transition-colors" aria-label="Facebook"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX MODAL PENTRU GALERIE ================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full bg-[#141418] border border-zinc-800 rounded-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 text-white hover:bg-red-600 flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[75vh] object-cover">
+            <div class="p-5">
+                <h4 id="lightbox-title" class="text-lg font-bold text-white"></h4>
+                <p id="lightbox-desc" class="text-sm text-zinc-400 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTURI JAVASCRIPT ================= -->
+    <script>
+        // Initializare iconite Lucide
+        lucide.createIcons();
+
+        // 1. Meniu Mobil Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Filtrare Echipa & Servicii Tehnice
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const teamCards = document.querySelectorAll('.team-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-red-600', 'text-white');
+                    b.classList.add('bg-[#1C1C22]', 'text-zinc-300');
+                });
+                btn.classList.remove('bg-[#1C1C22]', 'text-zinc-300');
+                btn.classList.add('bg-red-600', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+                teamCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Calculator Interactiv de Pret
+        const calcHours = document.getElementById('calc-hours');
+        const calcItems = document.querySelectorAll('.calc-item');
+        const totalEurEl = document.getElementById('calc-total-eur');
+        const summaryEl = document.getElementById('calc-summary');
+        const applyCustomBtn = document.getElementById('apply-custom-pkg');
+
+        function updateCalculator() {
+            const hours = parseInt(calcHours.value, 10);
+            let total = 0;
+            let selectedNames = [];
+
+            calcItems.forEach(item => {
+                if (item.checked) {
+                    const price = parseInt(item.getAttribute('data-price'), 10);
+                    const type = item.getAttribute('data-type');
+                    const name = item.getAttribute('data-name');
+                    
+                    if (type === 'hourly') {
+                        total += price * hours;
+                    } else {
+                        total += price;
+                    }
+                    selectedNames.push(name);
+                }
+            });
+
+            totalEurEl.textContent = total + '€';
+            const summaryText = selectedNames.length > 0 
+                ? `${selectedNames.join(', ')} (${hours} ore)` 
+                : 'Niciun serviciu selectat';
+            summaryEl.textContent = summaryText;
+
+            applyCustomBtn.onclick = () => {
+                document.getElementById('selected-package-input').value = `Pachet Personalizat (${total}€): ${summaryText}`;
+            };
+        }
+
+        calcHours.addEventListener('change', updateCalculator);
+        calcItems.forEach(item => item.addEventListener('change', updateCalculator));
+        updateCalculator();
+
+        // 4. Selectare rapida pachet predefinit in formular
+        function selectPackage(pkgName) {
+            document.getElementById('selected-package-input').value = pkgName;
+        }
+
+        // 5. Filtrare Galerie Evenimente
+        const gFilterBtns = document.querySelectorAll('.gfilter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        gFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                gFilterBtns.forEach(b => {
+                    b.classList.remove('bg-red-600', 'text-white');
+                    b.classList.add('bg-[#1C1C22]', 'text-zinc-300');
+                });
+                btn.classList.remove('bg-[#1C1C22]', 'text-zinc-300');
+                btn.classList.add('bg-red-600', 'text-white');
+
+                const filter = btn.getAttribute('data-gfilter');
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-gcat') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 6. Lightbox Galerie
+        function openLightbox(element) {
+            const img = element.querySelector('img').src;
+            const title = element.querySelector('h3').textContent;
+            const desc = element.querySelector('p').textContent;
+
+            document.getElementById('lightbox-img').src = img;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = desc;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // 7. Trimitere Formular Rezervare
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const successBox = document.getElementById('form-success');
+            successBox.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 6000);
+        });
+    </script>
+</body>
+</html>
